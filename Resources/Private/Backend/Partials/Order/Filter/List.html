@@ -84,7 +84,7 @@
                     <f:translate key="tx_cart_domain_model_order_shipping.status"/>
                 </label>
                 <f:form.select property="shippingStatus" options="{shippingStatus}" optionValueField="key"
-                               optionLabelField="value" value="{searchArguments.paymentStatus}"/>
+                               optionLabelField="value" value="{searchArguments.shippingStatus}"/>
             </div>
             <div class="clear">&nbsp;</div><br />
 
@@ -93,6 +93,11 @@
             </div>
 
             <div class="clear">&nbsp;</div>
+        </f:form>
+
+        <f:form action="{action}" name="resetFilter" id="module_cartorders_reset_form" style="display:inline;">
+            <f:form.hidden name="resetFilter" value="1"/>
+            <f:form.submit value="{f:translate(key: 'filterReset', default: 'Reset filters')}" class="btn btn-default btn-sm" style="margin-top: 5px;"/>
         </f:form>
 
     </div>

@@ -37,6 +37,10 @@ class ShippingController extends ActionController
 
         $this->addFlashMessage($msg);
 
+        if ($this->request->hasArgument('redirectToList') && $this->request->getArgument('redirectToList')) {
+            $this->redirect('list', 'Backend\Order\Order');
+        }
+
         $this->redirect('show', 'Backend\Order\Order', null, ['orderItem' => $shipping->getItem()]);
     }
 }

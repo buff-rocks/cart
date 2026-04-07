@@ -254,6 +254,9 @@
             <trans-unit id="filter">
                 <source>filter</source>
             </trans-unit>
+            <trans-unit id="filterReset">
+                <source>Reset filters</source>
+            </trans-unit>
             <trans-unit id="filterCustomer">
                 <source>Customer</source>
             </trans-unit>

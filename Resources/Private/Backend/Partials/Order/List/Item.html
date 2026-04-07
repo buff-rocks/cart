@@ -40,15 +40,19 @@
     </td>
     <td class="order-payment-status-{orderItem.payment.status}">
         {orderItem.payment.name} <br/>
-        (
-        <f:translate key="tx_cart_domain_model_order_payment.status.{orderItem.payment.status}"/>
-        )
+        <f:form action="update" controller="Backend\Order\Payment" name="payment" object="{orderItem.payment}">
+            <f:form.hidden name="redirectToList" value="1"/>
+            <f:form.select property="status" options="{paymentStatusOptions}" value="{orderItem.payment.status}"
+                           additionalAttributes="{onchange: 'this.form.submit()'}" />
+        </f:form>
     </td>
     <td class="order-shipping-status-{orderItem.shipping.status}">
         {orderItem.shipping.name} <br/>
-        (
-        <f:translate key="tx_cart_domain_model_order_shipping.status.{orderItem.shipping.status}"/>
-        )
+        <f:form action="update" controller="Backend\Order\Shipping" name="shipping" object="{orderItem.shipping}">
+            <f:form.hidden name="redirectToList" value="1"/>
+            <f:form.select property="status" options="{shippingStatusOptions}" value="{orderItem.shipping.status}"
+                           additionalAttributes="{onchange: 'this.form.submit()'}" />
+        </f:form>
     </td>
     <td>
         <f:render partial="Order/List/Actions"

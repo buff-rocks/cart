@@ -70,7 +70,7 @@
                 <f:for each="{paginator.paginatedItems}" as="orderItem">
                     <f:cycle values="{0: 'even', 1: 'odd'}" as="cycle">
                         <f:render partial="Order/List/Item"
-                                  arguments="{orderItem: orderItem, cycle:cycle, arguments: arguments, pdfRendererInstalled: pdfRendererInstalled}"/>
+                                  arguments="{orderItem: orderItem, cycle:cycle, arguments: arguments, pdfRendererInstalled: pdfRendererInstalled, paymentStatus: paymentStatus, shippingStatus: shippingStatus, paymentStatusOptions: paymentStatusOptions, shippingStatusOptions: shippingStatusOptions}"/>
                     </f:cycle>
                 </f:for>
                 </tbody>

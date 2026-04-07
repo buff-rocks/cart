@@ -513,6 +513,10 @@
                 <source>filter</source>
                 <target>filter</target>
             </trans-unit>
+            <trans-unit id="filterReset">
+                <source>Reset filters</source>
+                <target>Filter zurücksetzen</target>
+            </trans-unit>
             <trans-unit id="filterCustomer">
                 <source>Customer</source>
                 <target>Kunde</target>

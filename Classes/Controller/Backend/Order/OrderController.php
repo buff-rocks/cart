@@ -48,12 +48,20 @@ class OrderController extends ActionController
         $this->itemRepository = $itemRepository;
     }
 
+    private const SESSION_KEY = 'cart_order_filter';
+
     protected function initializeAction(): void
     {
         parent::initializeAction();
 
-        if ($this->request->hasArgument('search')) {
+        if ($this->request->hasArgument('resetFilter')) {
+            $this->searchArguments = [];
+            $GLOBALS['BE_USER']->setAndSaveSessionData(self::SESSION_KEY, null);
+        } elseif ($this->request->hasArgument('search')) {
             $this->searchArguments = $this->request->getArgument('search');
+            $GLOBALS['BE_USER']->setAndSaveSessionData(self::SESSION_KEY, $this->searchArguments);
+        } else {
+            $this->searchArguments = $GLOBALS['BE_USER']->getSessionData(self::SESSION_KEY) ?? [];
         }
     }
 
@@ -93,6 +101,20 @@ class OrderController extends ActionController
 
         $this->view->assign('paymentStatus', $this->getPaymentStatus());
         $this->view->assign('shippingStatus', $this->getShippingStatus());
+
+        $paymentStatusOptions = [];
+        $items = $GLOBALS['TCA']['tx_cart_domain_model_order_payment']['columns']['status']['config']['items'];
+        foreach ($items as $item) {
+            $paymentStatusOptions[$item[1]] = LocalizationUtility::translate($item[0], 'Cart');
+        }
+        $this->view->assign('paymentStatusOptions', $paymentStatusOptions);
+
+        $shippingStatusOptions = [];
+        $items = $GLOBALS['TCA']['tx_cart_domain_model_order_shipping']['columns']['status']['config']['items'];
+        foreach ($items as $item) {
+            $shippingStatusOptions[$item[1]] = LocalizationUtility::translate($item[0], 'Cart');
+        }
+        $this->view->assign('shippingStatusOptions', $shippingStatusOptions);
 
         $pdfRendererInstalled = ExtensionManagementUtility::isLoaded('cart_pdf');
         $this->view->assign('pdfRendererInstalled', $pdfRendererInstalled);
