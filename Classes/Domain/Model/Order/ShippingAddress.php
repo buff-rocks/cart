@@ -11,4 +11,24 @@ namespace Extcode\Cart\Domain\Model\Order;
 
 class ShippingAddress extends AbstractAddress
 {
+    /**
+     * @var string
+     */
+    protected $dhlCustomerNumber = '';
+
+    /**
+     * @return string
+     */
+    public function getDhlCustomerNumber(): string
+    {
+        return $this->dhlCustomerNumber;
+    }
+
+    /**
+     * @param string $dhlCustomerNumber
+     */
+    public function setDhlCustomerNumber(string $dhlCustomerNumber)
+    {
+        $this->dhlCustomerNumber = $dhlCustomerNumber;
+    }
 }
