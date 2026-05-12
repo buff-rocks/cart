@@ -96,6 +96,17 @@ class OrderController extends ActionController
                 ->getPropertyMappingConfiguration()
                 ->setTargetTypeForSubProperty('additional', 'array');
         }
+
+        $requestArguments = $this->request->getArguments();
+        if (!empty($requestArguments['sendToPackstation'])
+            && $this->arguments->hasArgument('shippingAddress')
+        ) {
+            $this->setDynamicValidation(
+                'shippingAddress',
+                'dhlCustomerNumber',
+                ['validator' => 'NotEmpty', 'options' => []]
+            );
+        }
     }
 
     /**
