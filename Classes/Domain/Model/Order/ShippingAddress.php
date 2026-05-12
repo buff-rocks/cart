@@ -17,6 +17,11 @@ class ShippingAddress extends AbstractAddress
     protected $dhlCustomerNumber = '';
 
     /**
+     * @var string
+     */
+    protected $packstationNumber = '';
+
+    /**
      * @return string
      */
     public function getDhlCustomerNumber(): string
@@ -30,5 +35,21 @@ class ShippingAddress extends AbstractAddress
     public function setDhlCustomerNumber(string $dhlCustomerNumber)
     {
         $this->dhlCustomerNumber = $dhlCustomerNumber;
+    }
+
+    /**
+     * @return string
+     */
+    public function getPackstationNumber(): string
+    {
+        return $this->packstationNumber;
+    }
+
+    /**
+     * @param string $packstationNumber
+     */
+    public function setPackstationNumber(string $packstationNumber)
+    {
+        $this->packstationNumber = $packstationNumber;
     }
 }

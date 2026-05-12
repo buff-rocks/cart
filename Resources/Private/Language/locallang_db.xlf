@@ -262,6 +262,9 @@
             <trans-unit id="tx_cart_domain_model_order_address.dhl_customer_number">
                 <source>DHL Customer Number</source>
             </trans-unit>
+            <trans-unit id="tx_cart_domain_model_order_address.packstation_number">
+                <source>Packing Station Number</source>
+            </trans-unit>
             <trans-unit id="tx_cart_domain_model_order_address.street">
                 <source>Street</source>
             </trans-unit>
