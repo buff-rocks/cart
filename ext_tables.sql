@@ -68,6 +68,7 @@ CREATE TABLE tx_cart_domain_model_order_address (
     company varchar(255) DEFAULT '' NOT NULL,
     tax_identification_number varchar(255) DEFAULT '' NOT NULL,
     dhl_customer_number varchar(255) DEFAULT '' NOT NULL,
+    packstation_number varchar(255) DEFAULT '' NOT NULL,
     street varchar(255) DEFAULT '' NOT NULL,
     street_number varchar(255) DEFAULT '' NOT NULL,
     addition varchar(255) DEFAULT '' NOT NULL,

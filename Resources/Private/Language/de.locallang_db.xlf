@@ -333,6 +333,10 @@
                 <source>DHL Customer Number</source>
                 <target>DHL-Kundennummer</target>
             </trans-unit>
+            <trans-unit id="tx_cart_domain_model_order_address.packstation_number">
+                <source>Packing Station Number</source>
+                <target>Packstationsnummer</target>
+            </trans-unit>
             <trans-unit id="tx_cart_domain_model_order_address.street">
                 <source>Street</source>
                 <target>Straße</target>

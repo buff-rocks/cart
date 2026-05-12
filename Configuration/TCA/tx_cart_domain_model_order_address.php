@@ -32,7 +32,7 @@ return [
             'showitem' => 'title, salutation, first_name, last_name, email, phone, fax, company, street, addition, zip, city, country, phone, fax, additional, tax_identification_number',
         ],
         '\Extcode\Cart\Domain\Model\Order\ShippingAddress' => [
-            'showitem' => 'title, salutation, first_name, last_name, dhl_customer_number, email, phone, fax, company, street, addition, zip, city, country, phone, fax, additional',
+            'showitem' => 'title, salutation, first_name, last_name, packstation_number, dhl_customer_number, email, phone, fax, company, street, addition, zip, city, country, phone, fax, additional',
         ],
     ],
     'palettes' => [
@@ -127,6 +127,16 @@ return [
         'dhl_customer_number' => [
             'exclude' => 0,
             'label' => $_LLL . ':tx_cart_domain_model_order_address.dhl_customer_number',
+            'config' => [
+                'type' => 'input',
+                'readOnly' => 1,
+                'size' => 30,
+                'eval' => 'trim'
+            ],
+        ],
+        'packstation_number' => [
+            'exclude' => 0,
+            'label' => $_LLL . ':tx_cart_domain_model_order_address.packstation_number',
             'config' => [
                 'type' => 'input',
                 'readOnly' => 1,

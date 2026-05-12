@@ -56,6 +56,12 @@ class OrderController extends ActionController
 
     public function initializeCreateAction()
     {
+        $requestArguments = $this->request->getArguments();
+        $sendToPackstation = !empty($requestArguments['sendToPackstation']);
+        // When shipping to a DHL packing station the user only fills a reduced set
+        // of fields; skip configured validators for fields that are not part of it.
+        $packstationShippingFields = ['firstName', 'lastName', 'zip', 'city'];
+
         foreach (['orderItem', 'billingAddress', 'shippingAddress'] as $argumentName) {
             if (!$this->arguments->hasArgument($argumentName)) {
                 continue;
@@ -67,6 +73,12 @@ class OrderController extends ActionController
                 $fields = $this->settings['validation'][$argumentName]['fields'];
 
                 foreach ($fields as $propertyName => $validatorConf) {
+                    if ($sendToPackstation
+                        && $argumentName === 'shippingAddress'
+                        && !in_array($propertyName, $packstationShippingFields, true)
+                    ) {
+                        continue;
+                    }
                     $this->setDynamicValidation(
                         $argumentName,
                         $propertyName,
@@ -97,13 +109,15 @@ class OrderController extends ActionController
                 ->setTargetTypeForSubProperty('additional', 'array');
         }
 
-        $requestArguments = $this->request->getArguments();
-        if (!empty($requestArguments['sendToPackstation'])
-            && $this->arguments->hasArgument('shippingAddress')
-        ) {
+        if ($sendToPackstation && $this->arguments->hasArgument('shippingAddress')) {
             $this->setDynamicValidation(
                 'shippingAddress',
                 'dhlCustomerNumber',
+                ['validator' => 'NotEmpty', 'options' => []]
+            );
+            $this->setDynamicValidation(
+                'shippingAddress',
+                'packstationNumber',
                 ['validator' => 'NotEmpty', 'options' => []]
             );
         }
